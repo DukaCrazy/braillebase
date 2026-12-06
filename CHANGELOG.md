@@ -1,4 +1,9 @@
 
+## 2026/12/06 - Version 0.4.0
+- Renaming the method from 'confidence test' to 'convert_text_to_braille_data'.
+- convert_text_to_braille_data(): Modification of redundant processing, utilizing Braille data already calculated by core_processing_engine(), without altering the final output.
+- ReadMe update.
+
 ## 2026/11/19 - Version 0.3.3
 - Renamed the Translate Group argument from type to output_format for improved API clarity.
 - Added output format constants and standardized output format selection across Translate Group methods.
