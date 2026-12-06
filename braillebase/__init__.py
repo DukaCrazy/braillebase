@@ -321,11 +321,12 @@ class BrailleBase:
         """
 
 
-        tokens = self.confidence_test(text)
+        tokens = self.core_processing_engine(text)
 
         result = []
-        for iToken in range(0, len(tokens)):
-            brailles = self.get_brailles_with_letter(tokens[iToken][0])
+
+        for iToken in tokens.values():
+            brailles = iToken[1]
             result.extend(brailles)
 
         index_s = self.get_braille_list_to_index_list(result)
@@ -386,43 +387,43 @@ class BrailleBase:
     def output_all_json(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_json(self.confidence_test(text))
+        return self.__BrailleBaseOutputString.output_all_json(self.core_processing_engine(text))
     
     #0005-B
     def output_all_csv(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_csv(self.confidence_test(text))
+        return self.__BrailleBaseOutputString.output_all_csv(self.core_processing_engine(text))
 
     #0005-C
     def output_all_xml(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_xml(self.confidence_test(text))
+        return self.__BrailleBaseOutputString.output_all_xml(self.core_processing_engine(text))
 
     #0005-D
     def output_all_yaml(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_yaml(self.confidence_test(text))
+        return self.__BrailleBaseOutputString.output_all_yaml(self.core_processing_engine(text))
     
     #0005-E
     def output_all_markdown(self, text: str, footer = "Thank you for using Braille Base.") -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_markdown(self.confidence_test(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        return self.__BrailleBaseOutputString.output_all_markdown(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
     
     #0005-F
     def output_all_html(self, text: str, footer = "Thank you for using Braille Base.") -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_html(self.confidence_test(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        return self.__BrailleBaseOutputString.output_all_html(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
 
     #0005-GA
     def output_all_txt(self, text: str, footer = "Thank you for using Braille Base.") -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_txt(self.confidence_test(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        return self.__BrailleBaseOutputString.output_all_txt(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
     
     #0005-GB
     def output_binary_txt(self, text: str) -> str:
@@ -470,7 +471,7 @@ class BrailleBase:
     def output_all_html_test(self, text: str, footer = "Thank you for using Braille Base.") -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_html_test(self.confidence_test(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        return self.__BrailleBaseOutputString.output_all_html_test(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
     #----------------------------Internal logic of exceptions-------------------------------
     def __validate_braille_list(self, braille_list: list):
         """
@@ -559,6 +560,30 @@ class BrailleBase:
         return result
     
     def setting_braille_rules_uppercase(self, braille_uppercase: str, multi_braille_uppercase: str, braille_lowercase: str):
+        """
+        Configures the capitalization rules used during Braille conversion.
+
+        Args:
+            braille_uppercase (str):
+                Indicator applied before a single uppercase letter.
+                For example, in the word "Tanaka", only the letter "T"
+                requires the single-uppercase indicator.
+
+            multi_braille_uppercase (str):
+                Indicator applied at the beginning of a sequence of two or
+                more consecutive uppercase letters.
+                This value is not combined with `braille_uppercase`.
+                If the rule requires multiple Braille characters, the
+                complete sequence must be provided in this argument.
+
+            braille_lowercase (str):
+                Indicator applied after an uppercase sequence ends,
+                signaling a return to lowercase mode.
+
+        Note:
+            Any of these indicators may be set to an empty string ("")
+            to disable the corresponding rule.
+        """
         self.__braille_rules_uppercase = braille_uppercase
         self.__multi_braille_rules_uppercase = multi_braille_uppercase
         self.__braille_rules_lowcase = braille_lowercase
@@ -663,8 +688,19 @@ class BrailleBase:
                 raise KeyError(f"letter '{text[i]}' not registered")
 
         return tokens
-    
-    def confidence_test(self, text: str) -> dict:
+
+#----------------------------Core Processing Engine ---------------------------
+    def core_processing_engine(self, text: str) -> dict:
+        """
+        The Core Processing Engine is responsible for coordinating the processing sequence, 
+        delegating each responsibility to its corresponding method.
+
+        Parameters:
+        text (str): text (str): The text to be converted.
+
+        Returns:
+        dict: A dictionary containing the processed tokens and their corresponding Braille values.
+        """
         iToken = 0
 
         tokens = self.tokenize_text(text)
