@@ -1,4 +1,10 @@
 
+## 2026/12/13 - Version 0.4.1
+- braillebaseoutputstring Version Update 1.1.0
+- Renamed several methods for improved consistency.
+- Enhanced HTML and Markdown output formatting.
+- Centralized output generation through the `to_data` method.
+
 ## 2026/12/06 - Version 0.4.0
 - Renaming the method from 'confidence test' to 'convert_text_to_braille_data'.
 - convert_text_to_braille_data(): Modification of redundant processing, utilizing Braille data already calculated by core_processing_engine(), without altering the final output.
