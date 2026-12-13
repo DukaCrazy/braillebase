@@ -383,50 +383,58 @@ class BrailleBase:
     
 #---------------------------------------- Output group (0005) ----------------------------------------
         
-    #0005-A
-    def output_all_json(self, text: str) -> str:
+    #0005-A-0000
+    def to_json(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_json(self.core_processing_engine(text))
+        return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "A-0000")
     
-    #0005-B
-    def output_all_csv(self, text: str) -> str:
+    #0005-B-0000
+    def to_csv(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_csv(self.core_processing_engine(text))
+        return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "B-0000")
 
-    #0005-C
-    def output_all_xml(self, text: str) -> str:
+    #0005-C-0000
+    def to_xml(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_xml(self.core_processing_engine(text))
+        return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "C-0000")
 
-    #0005-D
-    def output_all_yaml(self, text: str) -> str:
+    #0005-D-0000
+    def to_yaml(self, text: str) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_yaml(self.core_processing_engine(text))
+        return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "D-0000")
     
-    #0005-E
-    def output_all_markdown(self, text: str, footer = "Thank you for using Braille Base.") -> str:
+    #0005-E-0000
+    def to_markdown(self, text: str, footer = "Thank you for using Braille Base.") -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_markdown(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "E-0000", self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
     
-    #0005-F
-    def output_all_html(self, text: str, footer = "Thank you for using Braille Base.") -> str:
+    #0005-F-0000
+    #0005-F-0001
+    def to_html(self, text: str, footer = "Thank you for using Braille Base.", html_format = 0) -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_html(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        match html_format:                
+            case 0:     #0005-F-0000
+                return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "F-0000", self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
 
-    #0005-GA
-    def output_all_txt(self, text: str, footer = "Thank you for using Braille Base.") -> str:
+            case 1:    #0005-F-0001
+                 return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "F-0001", self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+                
+
+    #0005-G-0000
+    def to_txt(self, text: str, footer = "Thank you for using Braille Base.") -> str:
         """
         """
-        return self.__BrailleBaseOutputString.output_all_txt(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+        return self.__BrailleBaseOutputString.to_data(self.core_processing_engine(text), "G-0000", self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
+
     
-    #0005-GB
-    def output_binary_txt(self, text: str) -> str:
+    #0005-G-0002
+    def to_binary_txt(self, text: str) -> str:
         """
         """
         lines = []
@@ -439,8 +447,8 @@ class BrailleBase:
 
         return "\n".join(lines)
  
-    #0005-GCA
-    def output_braille_txt(self, text: str) -> str:
+    #0005-G-0013
+    def to_braille_txt(self, text: str) -> str:
         """
         """
         lines = []
@@ -453,8 +461,8 @@ class BrailleBase:
 
         return "".join(lines)
     
-    #0005-GCB
-    def output_reverse_braille_txt(self, text: str) -> str:
+    #0005-G-0023
+    def to_reverse_braille_txt(self, text: str) -> str:
         """
         """
         lines = []
@@ -467,12 +475,7 @@ class BrailleBase:
 
         return "".join(lines)
 
-        #0005-F
-    def output_all_html_test(self, text: str, footer = "Thank you for using Braille Base.") -> str:
-        """
-        """
-        return self.__BrailleBaseOutputString.output_all_html_test(self.core_processing_engine(text), self.convert_text_to_braille_data(text), self.convert_text_to_braille_data(text, 9), text, footer)
-    #----------------------------Internal logic of exceptions-------------------------------
+           #----------------------------Internal logic of exceptions-------------------------------
     def __validate_braille_list(self, braille_list: list):
         """
         Internal method that validates a list of braille symbols.  
@@ -754,3 +757,4 @@ class BrailleBase:
 
     def __constructor_map_braille(self):
         self.append_multiple_braille_letters(BrailleBaseBniversalSet.braille_base_universal_set())
+
